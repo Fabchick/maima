@@ -35,7 +35,7 @@ var MAIMA_ZEITEN = {
     { von: "21.12.2026", bis: "10.01.2027", cafe: "09:00-18:00", kueche: "09:00-16:00", name: "Weihnachtsferien" },
     { von: "24.12.2026", bis: "26.12.2026", cafe: "zu",                                name: "Weihnachten" },
     { von: "31.12.2026", bis: "31.12.2026", cafe: "09:00-16:00", kueche: "09:00-16:00", name: "Silvester" },
-    { von: "01.01.2027", bis: "01.01.2027", cafe: "zu",                                name: "Neujahr" }
+    { von: "01.01.2027", bis: "01.01.2027", cafe: "zu",                                name: "Neujahr" },
   ]
 
 };

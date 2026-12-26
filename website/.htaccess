@@ -3,6 +3,12 @@
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
 
+# HTTPS erzwingen: Erst wenn das SSL-Zertifikat aktiv ist, bei den drei folgenden
+# Zeilen das # am Anfang entfernen.
+#RewriteEngine On
+#RewriteCond %{SERVER_PORT} !=443
+#RewriteRule ^(.*)$ https://maima-lounge.de/$1 [R=301,L]
+
 # Änderungen an den Seiten sofort zeigen, Bilder und Schriften länger behalten
 <IfModule mod_headers.c>
   <FilesMatch "\.(html|css|js)$">
@@ -14,6 +20,7 @@ ErrorDocument 404 /404.html
 </IfModule>
 
 # Adressen ohne .html, so wie auf der alten Seite
+<IfModule mod_alias.c>
 RedirectMatch 301 ^/agb/?$ /agb.html
 RedirectMatch 301 ^/bestellen/?$ /bestellen.html
 RedirectMatch 301 ^/cafe/?$ /cafe.html
@@ -50,3 +57,4 @@ RedirectMatch 301 ^/unsere-partnerinnen/?$ /ueber-uns.html#partner
 RedirectMatch 301 ^/yoga-1/?$ /yoga.html
 RedirectMatch 301 ^/yoga-impressionen/?$ /yoga.html
 RedirectMatch 301 ^/yogagutschein/?$ https://www.eversports.de/org/widget/ff2b1121-7ce1-4141-87c5-7a6d6fa3b566?venueId=c014b479-f34b-422a-b491-b1d2421f6506
+</IfModule>
