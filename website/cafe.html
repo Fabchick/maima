@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café und Speisekarte, maima Lounge Ravensburg</title>
+<meta name="description" content="Die Speisekarte der maima Lounge in Ravensburg: Brunch den ganzen Tag, Bowls, Wöner Wednesday und vegane Kuchen aus der eigenen Backstube.">
+<link rel="canonical" href="https://maima-lounge.de/cafe.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="maima Lounge">
+<meta property="og:title" content="Café und Speisekarte, maima Lounge Ravensburg">
+<meta property="og:description" content="Die Speisekarte der maima Lounge in Ravensburg: Brunch den ganzen Tag, Bowls, Wöner Wednesday und vegane Kuchen aus der eigenen Backstube.">
+<meta property="og:url" content="https://maima-lounge.de/cafe.html">
+<meta property="og:image" content="https://maima-lounge.de/bilder/vorschau.jpg">
+<meta name="theme-color" content="#A5B99C">
+<link rel="icon" href="bilder/maima-icon.png" type="image/png">
+<link rel="apple-touch-icon" href="bilder/maima-icon-180.png">
+<link rel="preload" href="schriften/corben-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schriften/albert-sans-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="maima.css">
+<script>document.documentElement.className = "js";</script>
+<script src="zeiten.js" defer></script>
+<script src="maima.js" defer></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf">
+  <a class="logo" href="index.html"><img src="bilder/maima-logo.webp" width="720" height="178" alt="maima Lounge, zur Startseite"></a>
+  <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="menue">Menü</button>
+  <nav id="menue" aria-label="Hauptmenü">
+    <a href="cafe.html" aria-current="page">Café</a>
+    <a href="yoga.html">Yoga</a>
+    <a href="feiern.html">Feiern</a>
+    <a href="ueber-uns.html">Über uns</a>
+    <a href="index.html#besuch">Besuch</a>
+    <a class="knopf kompakt" href="yoga.html#kursplan">Kurs buchen</a>
+  </nav>
+</header>
+
+<main id="inhalt">
+
+<section class="seitenkopf koralle">
+  <div class="breite">
+    <div>
+      <h1>maima Café</h1>
+      <p class="lead">Brunch all day long. Alles auf unserer Karte ist vegetarisch, fast alles geht auch vegan. Und die Kuchentheke ist das Herzstück.</p>
+      <p class="status" data-status hidden></p>
+      <div class="knoepfe">
+        <a class="knopf" href="#karte">Zur Speisekarte</a>
+        <a class="knopf hell" href="bestellen.html#reservieren">Tisch reservieren</a>
+      </div>
+    </div>
+    <div class="bild"><span class="kiesel"><img src="bilder/tisch-draussen-1500.webp" srcset="bilder/tisch-draussen-800.webp 800w, bilder/tisch-draussen-1500.webp 1500w" sizes="(max-width: 52rem) 94vw, 48vw" width="1500" height="1000" alt="Draußen am Holztisch: Matcha-Drinks, Brot mit Rührei und gebrochenes Croissant" fetchpriority="high" style="object-position:62% 50%"></span></div>
+  </div>
+</section>
+
+<nav class="leiste" aria-label="Auf dieser Seite">
+  <ul>
+    <li><a href="#brote">Burger &amp; Brote</a></li>
+    <li><a href="#bowls">Bowls &amp; Wraps</a></li>
+    <li><a href="#woener">Wöner</a></li>
+    <li><a href="#suess">Süßes</a></li>
+    <li><a href="#teilen">Brunch zu zweit</a></li>
+    <li><a href="#warmes">Warmes</a></li>
+    <li><a href="#kaltes">Kaltes</a></li>
+    <li><a href="#aperitifs">Aperitifs</a></li>
+    <li><a href="#kuchen">Kuchen</a></li>
+  </ul>
+</nav>
+
+<!-- ==========================================================================
+     SPEISEKARTE
+     Ein Gericht ändern: Namen, Preis oder Text zwischen den spitzen Klammern
+     überschreiben. Ein Gericht löschen: alles von <li ...> bis </li> entfernen.
+     Neues Gericht: ein vorhandenes <li> ... </li> kopieren und anpassen.
+     data-vegan und data-glutenfrei im <li> steuern den Filter.
+     ========================================================================== -->
+<section class="feld" id="karte">
+  <div class="breite">
+    <div class="karte-kopf">
+      <h2>die Karte</h2>
+      <fieldset class="filter">
+        <legend>Beim Essen zeigen</legend>
+        <label><input type="radio" name="filter" value="alles" checked><span>alles</span></label>
+        <label><input type="radio" name="filter" value="vegan"><span>vegan</span></label>
+        <label><input type="radio" name="filter" value="glutenfrei"><span>glutenfrei</span></label>
+      </fieldset>
+      <p class="vh" role="status" data-filter-ansage></p>
+    </div>
+
+    <!-- SAISON: Winter-Special. Wenn der Winter vorbei ist, diesen Block bis zum nächsten Kommentar löschen oder austauschen. -->
+    <section class="gruppe" id="winter">
+      <header><h3>maima winter feeling</h3><p>Gibt es nur, solange es draußen kalt ist.</p></header>
+      <ul class="getraenke">
+        <li><span>Pumpkin Spice Latte<small>mit Espresso</small></span> <span class="preis">6,50 €</span></li>
+        <li><span>Zimt-Kakao<small>mit Haferdrink, auf Wunsch Mandel, Soja, Kokos oder Kuhmilch</small></span> <span class="preis">6,20 €</span></li>
+      </ul>
+      <p class="klein" style="margin-top:.8rem">Dazu passt vegane Sahne für 0,60&nbsp;€ oder ein Espresso Shot für 1,50&nbsp;€.</p>
+    </section>
+
+    <!-- Burger &amp; Brote -->
+    <section class="gruppe" id="brote" data-essen>
+      <header><h3>Burger &amp; Brote</h3><p>Alles gibt es ohne Aufpreis auch vegan.</p></header>
+      <ul class="gerichte">
+        <li data-vegan data-glutenfrei>
+          <h4>Bruno’s Breakfast Burger <span class="preis">13,90&nbsp;€</span></h4>
+          <p>Brioche Bun, Rührei, Spinat, Avocado, Tomate, veganer Frischkäse und Sesam</p>
+          <p class="info"><b>auch vegan</b>, <b>auch glutenfrei</b> (+&nbsp;1&nbsp;€). Enthält Getreide, Eier, Milch, Schalenfrüchte, Sesam</p>
+        </li>
+        <li data-vegan data-glutenfrei>
+          <h4>Cleona Kunterbunt <span class="preis">12,90&nbsp;€</span></h4>
+          <p>Rührei, hausgemachte Avocadocreme, Tomatensalsa, Pesto und Sesam</p>
+          <p class="dazu">Auf veganem Croissant oder geröstetem Dinkelbrot</p>
+          <p class="info"><b>auch vegan</b>, <b>auch glutenfrei</b> (+&nbsp;1&nbsp;€). Enthält Getreide, Eier, Soja, Schalenfrüchte, Sesam</p>
+        </li>
+        <li data-vegan data-glutenfrei>
+          <h4>maima Stulle der Saison <span class="preis">14,90&nbsp;€</span></h4>
+          <p>Geröstetes Dinkelbrot mit mariniertem Gemüse der Saison, Sprossen, Sesam, Burrata und Balsamico-Creme</p>
+          <p class="dazu">Vegan mit Veta statt Burrata</p>
+          <p class="info"><b>auch vegan</b>, <b>auch glutenfrei</b> (+&nbsp;1&nbsp;€). Enthält Getreide, Milch, Schalenfrüchte, Sesam</p>
+        </li>
+        <li data-vegan data-glutenfrei>
+          <h4>Mella’s Sonnengruß <span class="preis">14,90&nbsp;€</span></h4>
+          <p>Kräuter-Frischkäse, hausgemachter Karotten-Lax, Rührei, Avocado, Avocadogewürz und Sesam</p>
+          <p class="dazu">Auf veganem Croissant oder geröstetem Dinkelbrot</p>
+          <p class="info"><b>auch vegan</b>, <b>auch glutenfrei</b> (+&nbsp;1&nbsp;€). Enthält Getreide, Eier, Soja, Schalenfrüchte, Sesam</p>
+        </li>
+        <li data-vegan data-glutenfrei>
+          <h4>Dein Brot <span class="preis">6,90&nbsp;€</span></h4>
+          <p>Eine Scheibe geröstetes Dinkelbrot mit zwei Aufstrichen: vegane Butter, Hummus, Avocadocreme, veganer Kräuter- oder Paprika-Frischkäse oder Marmelade</p>
+          <p class="info"><b>vegan</b>, <b>auch glutenfrei</b> (+&nbsp;1&nbsp;€). Enthält Getreide, alles Weitere je nach Aufstrich</p>
+        </li>
+        <li class="foto" aria-hidden="true"><span class="kiesel ohne"><img src="bilder/stulle-1300.webp" srcset="bilder/stulle-700.webp 700w, bilder/stulle-1300.webp 1300w" sizes="(max-width: 46rem) 1px, 34rem" width="1300" height="680" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"></span></li>
+      </ul>
+      <div class="extras"><h4>Obendrauf</h4><p>Spiegelei 2,50&nbsp;€, zwei Spiegeleier 4,90&nbsp;€, Feta oder Veta 2&nbsp;€, halbe Avocado 2&nbsp;€, veganer Bacon 3,50&nbsp;€, Karotten-Lax 3&nbsp;€, Burrata 4,50&nbsp;€, Portion Rührei 6,90&nbsp;€ (auch vegan)</p></div>
+      <p class="leer" hidden>Hier passt gerade nichts zu deinem Filter.</p>
+    </section>
+
+    <!-- Bowls &amp; Wraps -->
+    <section class="gruppe" id="bowls" data-essen>
+      <header><h3>Bowls &amp; Wraps</h3></header>
+      <ul class="gerichte">
+        <li data-vegan data-glutenfrei>
+          <h4>Breakfast Bowl <span class="preis">13,90&nbsp;€</span></h4>
+          <p>Rührei, hausgemachte Avocadocreme, Spinat, Tomatensalsa, Feta, Dinkelbrot und Sesam</p>
+          <p class="info"><b>auch vegan</b>, <b>auch glutenfrei</b> (+&nbsp;1&nbsp;€). Enthält Getreide, Eier, Milch, Sesam</p>
+        </li>
+        <li data-vegan>
+          <h4>Green Bowl <span class="preis">14,90&nbsp;€</span></h4>
+          <p>Falafel, hausgemachter Hummus, Avocado, Spinat, Edamame, warmer Reis, Granatapfel und Sesam-Dressing</p>
+          <p class="info"><b>vegan</b>. Enthält Getreide, Soja, Sesam</p>
+        </li>
+        <li data-vegan data-glutenfrei>
+          <h4>Feelgood Bowl <span class="preis">14,90&nbsp;€</span></h4>
+          <p>Marinierter Bio-Tofu von Soma Tofu aus Ravensburg, Gurke, Karotte, Edamame, Avocado, warmer Reis, Erdnuss-Dressing und Sesam</p>
+          <p class="info"><b>vegan</b>, <b>glutenfrei</b>. Enthält Erdnüsse, Soja, Sesam</p>
+        </li>
+        <li>
+          <h4>Wrap Tomate-Mozzarella <span class="preis">7,90&nbsp;€</span></h4>
+          <p class="info">Enthält Getreide, Milch, Schalenfrüchte, Sulfite</p>
+        </li>
+        <li data-vegan>
+          <h4>Wrap Falafel-Spinat <span class="preis">7,90&nbsp;€</span></h4>
+          <p class="info"><b>vegan</b>. Enthält Getreide, Soja, Schalenfrüchte</p>
+        </li>
+        <li data-vegan>
+          <h4>Wrap Wöner-Seitan <span class="preis">7,90&nbsp;€</span></h4>
+          <p class="info"><b>vegan</b>. Enthält Getreide, Soja, Schalenfrüchte, Sellerie</p>
+        </li>
+      </ul>
+      <div class="extras"><h4>Als Mittagsmenü</h4>
+        <p>Bowl mit Limo 17,90&nbsp;€, mit Kuchen 18,90&nbsp;€, mit beidem 21,90&nbsp;€.<br>Wrap mit Limo 10,90&nbsp;€, mit Kuchen 11,90&nbsp;€, mit beidem 14,90&nbsp;€.</p>
+        <p>Für die Bowl gibt es außerdem: Avocadocreme 2,50&nbsp;€, drei Falafel 4&nbsp;€, Hummus 2&nbsp;€, marinierter Bio-Tofu 3,50&nbsp;€ und alles, was auch aufs Brot passt.</p></div>
+      <p class="leer" hidden>Hier passt gerade nichts zu deinem Filter.</p>
+    </section>
+
+    <!-- wöner wednesday -->
+    <section class="gruppe" id="woener" data-essen>
+      <header><h3>wöner wednesday</h3></header>
+      <div class="woener-karte">
+        <ul class="gerichte">
+        <li data-vegan>
+          <h4>Wöner <span class="preis">8,90&nbsp;€</span></h4>
+          <p>Jeden Mittwoch ab 12 Uhr: unser stadtbekannter veganer „Döner“ mit würzigem hausgemachtem Seitan, Salat, Rotkohl, Tomate, Zwiebeln und hausgemachter maima-Wönersoße in knusprigem Fladenbrot</p>
+          <p class="dazu">Mit Limo 11,90&nbsp;€, mit Kuchen 12,90&nbsp;€, mit beidem 15,90&nbsp;€</p>
+          <p class="info"><b>vegan</b>. Enthält Getreide, Soja, Senf, Sesam</p>
+        </li>
+        </ul>
+        <img src="bilder/woener.webp" width="527" height="527" alt="" loading="lazy" decoding="async">
+      </div>
+      <p class="leer" hidden>Hier passt gerade nichts zu deinem Filter.</p>
+    </section>
+
+    <!-- süße Momente -->
+    <section class="gruppe" id="suess" data-essen>
+      <header><h3>süße Momente</h3></header>
+      <ul class="gerichte">
+        <li data-vegan>
+          <h4>Birchermüsli <span class="preis">7,90&nbsp;€</span></h4>
+          <p>Hausgemacht, mit frischem Obst und ohne raffinierten Zucker</p>
+          <p class="dazu">Mit saisonalem Pimp +&nbsp;3,50&nbsp;€</p>
+          <p class="info"><b>vegan</b>. Enthält Getreide, Erdnüsse, Soja, Schalenfrüchte</p>
+        </li>
+        <li data-vegan>
+          <h4>maima Granola <span class="preis">10,90&nbsp;€</span></h4>
+          <p>Hausgemacht aus Nüssen, Saaten und Haferflocken, ohne raffinierten Zucker, mit frischem Obst und Sojajogurt oder griechischem Jogurt</p>
+          <p class="dazu">Mit saisonalem Pimp +&nbsp;3,50&nbsp;€</p>
+          <p class="info"><b>vegan</b>. Enthält Getreide, Erdnüsse, Soja, Schalenfrüchte. Mit griechischem Jogurt nicht vegan, dann auch Milch</p>
+        </li>
+        <li data-vegan>
+          <h4>Pancakes mit Ahornsirup <span class="preis">13,90&nbsp;€</span></h4>
+          <p>Drei fluffige Dinkel-Pancakes mit frischen Früchten</p>
+          <p class="dazu">Mit saisonalem Pimp +&nbsp;3,50&nbsp;€</p>
+          <p class="info"><b>vegan</b>. Enthält Getreide</p>
+        </li>
+        <li data-vegan>
+          <h4>Pancakes mit Pistazie <span class="preis">15,90&nbsp;€</span></h4>
+          <p>Drei fluffige Dinkel-Pancakes mit frischen Früchten</p>
+          <p class="info"><b>vegan</b>. Enthält Getreide, Schalenfrüchte</p>
+        </li>
+        <li data-vegan>
+          <h4>Pancakes mit Schoko &amp; Banane <span class="preis">13,90&nbsp;€</span></h4>
+          <p>Drei fluffige Dinkel-Pancakes mit frischen Früchten</p>
+          <p class="info"><b>vegan</b>. Enthält Getreide, Schalenfrüchte, Lupine</p>
+        </li>
+        <li data-vegan>
+          <h4>Croissant <span class="preis">3,20&nbsp;€</span></h4>
+          <p class="info"><b>vegan</b>. Enthält Getreide</p>
+        </li>
+        <li data-vegan>
+          <h4>Croissant mit Schoko &amp; Banane <span class="preis">6,90&nbsp;€</span></h4>
+          <p class="info"><b>vegan</b>. Enthält Getreide, Schalenfrüchte, Lupine</p>
+        </li>
+        <li data-vegan>
+          <h4>Croissant mit Pistazie, warm <span class="preis">5,90&nbsp;€</span></h4>
+          <p class="info"><b>vegan</b>. Enthält Getreide, Schalenfrüchte</p>
+        </li>
+      </ul>
+      <div class="extras"><h4>Dazu</h4><p>Vegane Butter 0,60&nbsp;€, Bionella 1&nbsp;€, Erdnussbutter 1&nbsp;€, hausgemachte Marmelade 1&nbsp;€, Pistaziencreme 2&nbsp;€</p></div>
+      <p class="leer" hidden>Hier passt gerade nichts zu deinem Filter.</p>
+    </section>
+
+    <!-- Brunch zum Teilen -->
+    <section class="gruppe" id="teilen" data-essen>
+      <header><h3>Brunch zum Teilen</h3><p>Nur am Wochenende.</p></header>
+      <div class="paar breit-rechts">
+        <span class="kiesel ohne hoch bild-zuerst"><img src="bilder/brunch-zum-teilen-1100.webp" srcset="bilder/brunch-zum-teilen-600.webp 600w, bilder/brunch-zum-teilen-1100.webp 1100w" sizes="(max-width: 52rem) 88vw, 30vw" width="1100" height="1467" alt="Brunchplatte mit Tomate-Mozzarella, Obst, Aufstrichen, Oliven, Avocado und zwei Gläsern Orangensaft" loading="lazy" decoding="async" style="object-position:50% 45%"></span>
+        <ul class="gerichte" style="grid-template-columns:1fr">
+        <li data-vegan data-glutenfrei>
+          <h4>Frühstück für zwei <span class="preis">32,90&nbsp;€</span></h4>
+          <p>Liebevoll angerichtete Brunchplatte: hausgemachtes Birchermüsli, Obst, verschiedene Aufstriche, Butter, Camembert, Tomate-Mozzarella, Rohkost, Sprossen, Avocado, Oliven, getrocknete Tomaten, Rührei aus Freilandeiern und verschiedene Brote</p>
+          <p class="dazu">Mit zwei Gläsern Orangen-Direktsaft. Lieber Secco: +&nbsp;2&nbsp;€ pro Glas. Croissant dazu: +&nbsp;3&nbsp;€</p>
+          <p class="info"><b>auch vegan</b>, <b>auch glutenfrei</b> (+&nbsp;1&nbsp;€ pro Person). Enthält Getreide, Eier, Erdnüsse, Soja, Milch, Schalenfrüchte, Sellerie, Sesam, Sulfite, Lupine</p>
+        </li>
+        </ul>
+      </div>
+      <p class="leer" hidden>Hier passt gerade nichts zu deinem Filter.</p>
+    </section>
+
+    <span class="streifen"><img src="bilder/getraenke-1500.webp" srcset="bilder/getraenke-800.webp 800w, bilder/getraenke-1500.webp 1500w" sizes="(max-width: 80rem) 92vw, 80rem" width="1500" height="1000" alt="Drei Freundinnen stoßen mit Matcha, Kakao und Cappuccino an" loading="lazy" decoding="async" style="object-position:50% 45%"></span>
+
+    <!-- Warmes -->
+    <section class="gruppe" id="warmes">
+      <header><h3>Warmes</h3><p>Wir bereiten alles mit Haferdrink zu. Auf Wunsch nehmen wir Soja-, Mandel- oder Kokosdrink oder Kuhmilch. Die Bohnen kommen von der Kaffeerösterei Monokel aus Bodnegg, jeden Kaffee gibt es auch ohne Koffein.</p></header>
+      <ul class="getraenke">
+        <li><span>Espresso</span> <span class="preis">2,40 €</span></li>
+        <li><span>Espresso Doppio</span> <span class="preis">3,40 €</span></li>
+        <li><span>Espresso Macchiato</span> <span class="preis">2,90 €</span></li>
+        <li><span>Kaffee<small>klein oder groß</small></span> <span class="preis">2,90 / 3,40 €</span></li>
+        <li><span>Cortado</span> <span class="preis">3,70 €</span></li>
+        <li><span>Cappuccino<small>klein oder groß</small></span> <span class="preis">3,90 / 4,90 €</span></li>
+        <li><span>Flat White</span> <span class="preis">4,90 €</span></li>
+        <li><span>Latte Macchiato</span> <span class="preis">4,60 €</span></li>
+        <li><span>Milchkaffee</span> <span class="preis">4,60 €</span></li>
+        <li><span>Kakao</span> <span class="preis">5,20 €</span></li>
+        <li><span>Chai Latte<small>aus frischen Gewürzen, ohne raffinierten Zucker. Als Dirty Chai mit Espresso Shot +&nbsp;1,50&nbsp;€</small></span> <span class="preis">4,80 €</span></li>
+        <li><span>Matcha Latte<small>mit Sojadrink</small></span> <span class="preis">6,50 €</span></li>
+        <li><span>Mango oder Strawberry Matcha Latte</span> <span class="preis">6,90 €</span></li>
+        <li><span>Wunder Latte<small>Blue Balance: Lavendel, Cashew, Kokosblütenzucker, Spirulina. Pink Power: Rote Bete, Kokosblütenzucker, Kokos, Orangenschale, Chili, Kurkuma, schwarzer Pfeffer. Golden Guard: Kurkuma, Ingwer, Zimt, Maulbeeren, Kürbiskernprotein, Ashwagandha, Muskatnuss, Kardamom, schwarzer Pfeffer</small></span> <span class="preis">6,50 €</span></li>
+        <li><span>Dein heißer Mix<small>Zitrone, Ingwer, Mango oder Minze. Mit zwei Zutaten 4,90&nbsp;€, jede weitere +&nbsp;0,50&nbsp;€</small></span> <span class="preis">4,50 €</span></li>
+        <li><span>Tee<small>verschiedene Sorten, sprich uns an</small></span> <span class="preis">3,90 €</span></li>
+      </ul>
+      <div class="extras"><h4>Pimp it</h4><p>Espresso Shot 1,50&nbsp;€, Matcha Shot 1,50&nbsp;€, Sirup 0,50&nbsp;€ (Haselnuss, Karamell, Vanille, Kokos oder Pistazie). Für die Kids bringen wir gern einen Babychino, eine Tasse Milchschaum pro Kind.</p></div>
+    </section>
+
+    <!-- Kaltes -->
+    <section class="gruppe" id="kaltes">
+      <header><h3>Kaltes</h3></header>
+      <ul class="getraenke">
+        <li><span>Homemade Limo<small>0,35 l oder 1 l, spritzig oder still: Zitrone-Minze-Lavendel, Basilikum-Limette, Maracuja-Pfirsich oder Ingwer-Zitrone-Minze-Mango (zuckerfrei)</small></span> <span class="preis">6,50 / 11,50 €</span></li>
+        <li><span>Viva con Agua<small>laut oder leise, 0,33 l oder 0,75 l</small></span> <span class="preis">2,90 / 6,30 €</span></li>
+        <li><span>Saft<small>100&nbsp;% Direktsaft, 0,27 l oder 0,35 l: Apfel, Orange, Traube, Maracuja</small></span> <span class="preis">3,90 / 4,20 €</span></li>
+        <li><span>Saftschorle<small>0,27 l oder 0,35 l</small></span> <span class="preis">3,50 / 3,90 €</span></li>
+        <li><span>Limos aus dem Kühlschrank<small>0,33 l, verschiedene Sorten</small></span> <span class="preis">3,90 €</span></li>
+        <li><span>Mate von ChariTea<small>0,33 l</small></span> <span class="preis">4,50 €</span></li>
+        <li><span>Ingwershot<small>0,1 l</small></span> <span class="preis">2,50 €</span></li>
+        <li><span>Iced Cappuccino</span> <span class="preis">4,40 €</span></li>
+        <li><span>Iced Coffee Latte</span> <span class="preis">5,50 €</span></li>
+        <li><span>Iced Chai Latte</span> <span class="preis">5,50 €</span></li>
+        <li><span>Iced Matcha Latte<small>mit Sojadrink</small></span> <span class="preis">6,50 €</span></li>
+        <li><span>Iced Mango oder Strawberry Matcha Latte</span> <span class="preis">6,90 €</span></li>
+        <li><span>Iced Wunder Latte</span> <span class="preis">6,50 €</span></li>
+      </ul>
+    </section>
+
+    <!-- Aperitifs &amp; Prickelndes -->
+    <section class="gruppe" id="aperitifs">
+      <header><h3>Aperitifs &amp; Prickelndes</h3></header>
+      <ul class="getraenke">
+        <li><span>Aperol Spritz<small>enthält Sulfite</small></span> <span class="preis">8,50 €</span></li>
+        <li><span>Lavendel-Rosmarin Spritz<small>mit Gin, enthält Sulfite</small></span> <span class="preis">8,50 €</span></li>
+        <li><span>Sarti Spritz<small>enthält Sulfite</small></span> <span class="preis">8,50 €</span></li>
+        <li><span>Weißweinschorle<small>0,2 l, enthält Sulfite</small></span> <span class="preis">5,50 €</span></li>
+        <li><span>Gin Tonic</span> <span class="preis">8,90 €</span></li>
+        <li><span>Virgin Lavendel-Rosmarin Spritz<small>alkoholfrei</small></span> <span class="preis">6,90 €</span></li>
+        <li><span>Virgin Rosen-Spritz<small>alkoholfrei</small></span> <span class="preis">6,90 €</span></li>
+        <li><span>Bodensee Secco<small>0,1 l oder 0,75 l, enthält Sulfite</small></span> <span class="preis">6,50 / 32 €</span></li>
+        <li><span>Leibinger Helles<small>0,33 l, enthält Getreide</small></span> <span class="preis">4,20 €</span></li>
+        <li><span>Leibinger Seeradler<small>0,33 l, enthält Getreide</small></span> <span class="preis">4,20 €</span></li>
+        <li><span>Lammsbräu Bio-Bier alkoholfrei<small>0,33 l, enthält Getreide</small></span> <span class="preis">4,60 €</span></li>
+      </ul>
+    </section>
+
+    <div class="karten-fuss schmal">
+      <p><b>Allergien oder Unverträglichkeiten?</b> Bitte sag uns immer Bescheid, wenn du bestellst. In unserer Küche wird mit Getreide, Nüssen, Soja, Sesam, Milch und Eiern gearbeitet, Spuren können wir nicht ausschließen.</p>
+      <p>Trinkgeld geht zu 100&nbsp;% an unsere Mitarbeitenden. Du kannst mit Karte zahlen. Alle Preise in Euro inklusive Mehrwertsteuer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Kuchen ===== -->
+<section class="feld koralle-hell" id="kuchen">
+  <div class="breite paar breit-rechts">
+    <span class="kiesel hoch bild-zuerst"><img src="bilder/brigitte-1080.webp" srcset="bilder/brigitte-600.webp 600w, bilder/brigitte-1080.webp 1080w" sizes="(max-width: 52rem) 88vw, 36vw" width="1080" height="1350" alt="Brigitte aus dem maima-Team hält eine leuchtend gelbe Zitronentarte" loading="lazy" decoding="async" style="object-position:50% 30%"></span>
+    <div>
+      <h2>unsere Kuchentheke</h2>
+      <p class="lead">Unsere Kuchen sind alle zu 100&nbsp;% vegan und werden in der eigenen Backstube nach maima-Originalrezepten gebacken. Glutenfreie und zuckerfreie sind immer dabei.</p>
+      <p>Schau vorbei und entdecke, was heute auf dich wartet. Oder bestell dir einen ganzen Kuchen für zuhause.</p>
+      <div class="knoepfe"><a class="knopf" href="bestellen.html#kuchen">Kuchen vorbestellen</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Reservieren und Gutschein ===== -->
+<section class="feld">
+  <div class="breite paar breit-links">
+    <ul class="pakete">
+      <li><h3>Tisch reservieren</h3><p>Ab 5 Personen könnt ihr reservieren. Seid ihr weniger, kommt einfach vorbei.</p><a class="weiter" href="bestellen.html#reservieren">Zur Reservierung</a></li>
+      <li><h3>Gutschein verschenken</h3><p>Einlösbar für alle Getränke und Leckereien im Café.</p><a class="weiter" href="bestellen.html#gutschein">Café-Gutschein bestellen</a></li>
+      <li><h3>größer feiern</h3><p>Geburtstag, Junggesellinnenabschied oder Firmenfeier mit Tafel im Yogaraum.</p><a class="weiter" href="feiern.html">Feiern bei maima</a></li>
+    </ul>
+    <span class="kiesel ohne"><img src="bilder/draussen-1100.webp" srcset="bilder/draussen-600.webp 600w, bilder/draussen-1100.webp 1100w" sizes="(max-width: 52rem) 88vw, 38vw" width="1100" height="1100" alt="Gäste sitzen draußen vor dem Café und rühren lachend in ihren Matcha-Drinks" loading="lazy" decoding="async" style="object-position:50% 40%"></span>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="breite">
+    <div class="marke-block">
+      <img class="logo-hell" src="bilder/maima-logo-hell.webp" width="720" height="178" alt="maima Lounge" loading="lazy">
+      <p>Café &amp; Yoga<br>Eisenbahnstraße 17<br>88212 Ravensburg</p>
+      <p><a href="mailto:happiness@maima-lounge.de">happiness@maima-lounge.de</a><br>
+      <a href="tel:+4915207389764">01520 7389764</a></p>
+    </div>
+    <div>
+      <h2>Café</h2>
+      <ul>
+        <li><a href="cafe.html#karte">Speisekarte</a></li>
+        <li><a href="bestellen.html#kuchen">Kuchen vorbestellen</a></li>
+        <li><a href="bestellen.html#reservieren">Tisch reservieren</a></li>
+        <li><a href="bestellen.html#gutschein">Gutscheine</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Yoga</h2>
+      <ul>
+        <li><a href="yoga.html#kursplan">Kursplan &amp; Buchung</a></li>
+        <li><a href="yoga.html#preise">Tickets &amp; Preise</a></li>
+        <li><a href="yoga.html#workshops">Workshops &amp; Events</a></li>
+        <li><a href="yoga.html#ausbildung">Yoga-Ausbildung</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>maima</h2>
+      <ul>
+        <li><a href="feiern.html">Feiern &amp; Räume</a></li>
+        <li><a href="ueber-uns.html#jobs">Jobs</a></li>
+        <li><a href="https://www.instagram.com/maima_lounge/">Instagram</a></li>
+        <li><a href="https://www.facebook.com/maimalounge">Facebook</a></li>
+        <li><a href="https://chat.whatsapp.com/DkZk4q3ZwPjBX4Tnycd0wV">WhatsApp-Gruppe</a></li>
+      </ul>
+    </div>
+    <div class="unten">
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+      <a href="agb.html">AGB</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

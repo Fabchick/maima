@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://maima-lounge.de/sitemap.xml

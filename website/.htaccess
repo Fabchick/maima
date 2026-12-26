@@ -1,0 +1,52 @@
+# Einstellungen für Webspace mit Apache, zum Beispiel bei IONOS.
+
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+# Änderungen an den Seiten sofort zeigen, Bilder und Schriften länger behalten
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|css|js)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(webp|png|jpg|woff2)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+
+# Adressen ohne .html, so wie auf der alten Seite
+RedirectMatch 301 ^/agb/?$ /agb.html
+RedirectMatch 301 ^/bestellen/?$ /bestellen.html
+RedirectMatch 301 ^/cafe/?$ /cafe.html
+RedirectMatch 301 ^/datenschutz/?$ /datenschutz.html
+RedirectMatch 301 ^/feiern/?$ /feiern.html
+RedirectMatch 301 ^/impressum/?$ /impressum.html
+RedirectMatch 301 ^/ueber-uns/?$ /ueber-uns.html
+RedirectMatch 301 ^/yoga/?$ /yoga.html
+
+# Alte Adressen der Squarespace-Seite führen auf die neuen Seiten
+RedirectMatch 301 ^/agbausbildung/?$ /agb.html#agb-ausbildung
+RedirectMatch 301 ^/ausbildung/?$ /yoga.html#ausbildung
+RedirectMatch 301 ^/bridal-yoga/?$ /feiern.html#pakete
+RedirectMatch 301 ^/caf/?$ /cafe.html
+RedirectMatch 301 ^/cafe-impressionen/?$ /cafe.html
+RedirectMatch 301 ^/contact/?$ /#besuch
+RedirectMatch 301 ^/events/?$ /yoga.html#workshops
+RedirectMatch 301 ^/gutschein/?$ /bestellen.html#gutschein
+RedirectMatch 301 ^/gutscheine/?$ /bestellen.html#gutschein
+RedirectMatch 301 ^/home/?$ /
+RedirectMatch 301 ^/member-site-homepage-1/?$ /
+RedirectMatch 301 ^/newsletter/?$ /
+RedirectMatch 301 ^/jobsundkarriere/?$ /ueber-uns.html#jobs
+RedirectMatch 301 ^/kooperierenundmieten/?$ /feiern.html#raum
+RedirectMatch 301 ^/kursplan/?$ /yoga.html#kursplan
+RedirectMatch 301 ^/maima-shop/?$ /bestellen.html#kuchen
+RedirectMatch 301 ^/maima-shop/.+$ /bestellen.html#kuchen
+RedirectMatch 301 ^/preise/?$ /yoga.html#preise
+RedirectMatch 301 ^/raummiete/?$ /feiern.html#raum
+RedirectMatch 301 ^/reservierungen/?$ /bestellen.html#reservieren
+RedirectMatch 301 ^/speisekarte/?$ /cafe.html#karte
+RedirectMatch 301 ^/uber-uns/?$ /ueber-uns.html
+RedirectMatch 301 ^/unsere-partnerinnen/?$ /ueber-uns.html#partner
+RedirectMatch 301 ^/yoga-1/?$ /yoga.html
+RedirectMatch 301 ^/yoga-impressionen/?$ /yoga.html
+RedirectMatch 301 ^/yogagutschein/?$ https://www.eversports.de/org/widget/ff2b1121-7ce1-4141-87c5-7a6d6fa3b566?venueId=c014b479-f34b-422a-b491-b1d2421f6506

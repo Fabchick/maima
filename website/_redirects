@@ -1,0 +1,27 @@
+# Alte Adressen der Squarespace-Seite führen auf die neuen Seiten (Netlify und Cloudflare Pages).
+/agbausbildung                /agb#agb-ausbildung 301
+/ausbildung                   /yoga#ausbildung 301
+/bridal-yoga                  /feiern#pakete 301
+/caf                          /cafe 301
+/cafe-impressionen            /cafe 301
+/contact                      /#besuch 301
+/events                       /yoga#workshops 301
+/gutschein                    /bestellen#gutschein 301
+/gutscheine                   /bestellen#gutschein 301
+/home                         / 301
+/member-site-homepage-1       / 301
+/newsletter                   / 301
+/jobsundkarriere              /ueber-uns#jobs 301
+/kooperierenundmieten         /feiern#raum 301
+/kursplan                     /yoga#kursplan 301
+/maima-shop                   /bestellen#kuchen 301
+/maima-shop/*                 /bestellen#kuchen 301
+/preise                       /yoga#preise 301
+/raummiete                    /feiern#raum 301
+/reservierungen               /bestellen#reservieren 301
+/speisekarte                  /cafe#karte 301
+/uber-uns                     /ueber-uns 301
+/unsere-partnerinnen          /ueber-uns#partner 301
+/yoga-1                       /yoga 301
+/yoga-impressionen            /yoga 301
+/yogagutschein                https://www.eversports.de/org/widget/ff2b1121-7ce1-4141-87c5-7a6d6fa3b566?venueId=c014b479-f34b-422a-b491-b1d2421f6506 301
