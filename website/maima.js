@@ -278,23 +278,30 @@
   /* --- Sprungleiste: zeigt, wo man gerade ist -------------------------------- */
 
   var leiste = eins(".leiste");
-  if (leiste && "IntersectionObserver" in window) {
-    var ziele = {};
-    alle("a", leiste).forEach(function (a) { var z = D.getElementById(a.hash.slice(1)); if (z) ziele[z.id] = a; });
-    var ul = eins("ul", leiste), oben = eins(".seitenkopf"), drin = {}, aktuell;
-    var beobachter = new IntersectionObserver(function (eintraege) {
-      eintraege.forEach(function (e) { drin[e.target === oben ? "" : e.target.id] = e.isIntersecting; });
-      var id = [""].concat(Object.keys(ziele)).filter(function (i) { return drin[i]; }).pop();
-      if (id === undefined || id === aktuell) return;
+  if (leiste) {
+    var ul = eins("ul", leiste), links = alle("a", leiste), aktuell = "", wartet = false;
+    var wo = function () {
+      wartet = false;
+      var id = "";                                       /* leer heißt: noch ganz oben */
+      links.forEach(function (a) {
+        var z = D.getElementById(a.hash.slice(1));
+        if (z && z.getBoundingClientRect().top <= innerHeight * 0.35) id = z.id;
+      });
+      if (id === aktuell) return;
       aktuell = id;
-      alle("a", leiste).forEach(function (a) { a.classList.remove("aktiv"); a.removeAttribute("aria-current"); });
-      var a = ziele[id];
-      if (!a) { ul.scrollLeft = 0; return; }                       /* wieder ganz oben */
-      a.classList.add("aktiv"); a.setAttribute("aria-current", "true");
-      ul.scrollLeft = a.offsetLeft - ul.offsetLeft - ul.clientWidth / 2 + a.offsetWidth / 2;
-    }, { rootMargin: "-32% 0px -62% 0px" });
-    Object.keys(ziele).forEach(function (id) { beobachter.observe(D.getElementById(id)); });
-    if (oben) beobachter.observe(oben);
+      if (!id) ul.scrollLeft = 0;
+      links.forEach(function (a) {
+        var ja = a.hash === "#" + id;
+        a.classList.toggle("aktiv", ja);
+        if (!ja) { a.removeAttribute("aria-current"); return; }
+        a.setAttribute("aria-current", "true");
+        ul.scrollLeft = a.offsetLeft - ul.offsetLeft - ul.clientWidth / 2 + a.offsetWidth / 2;
+      });
+    };
+    var gleich = function () { if (!wartet) { wartet = true; requestAnimationFrame(wo); } };
+    addEventListener("scroll", gleich, { passive: true });
+    addEventListener("resize", gleich);
+    gleich();
   }
 
   /* --- Reiter auf der Bestellseite: immer nur ein Formular zeigen -------------- */
