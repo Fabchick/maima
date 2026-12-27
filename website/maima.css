@@ -54,10 +54,10 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 6.5rem;
   -webkit-text-size-adjust: 100%;
 }
+.gleitet { scroll-behavior: smooth; }
 
 body {
   margin: 0;
@@ -150,12 +150,11 @@ small, .klein { font-size: .9375rem; line-height: 1.5; }
   mask: var(--kiesel) center/100% 100% no-repeat;
 }
 .kiesel { display: block; overflow: hidden; background: #fff; padding: clamp(.45rem, .9vw, .85rem); aspect-ratio: 1.17; }
-.kiesel > img { width: 100%; height: 100%; object-fit: cover; }
+.kiesel > img, .blatt > img { width: 100%; height: 100%; object-fit: cover; background: var(--salbei-hell); } /* Farbe, bis das Foto da ist */
 .kiesel.ohne { padding: 0; }
 .kiesel.hoch { aspect-ratio: .9; }
 
 .blatt { display: block; overflow: hidden; background: #fff; padding: clamp(.5rem, 1vw, .9rem); aspect-ratio: 1.13; }
-.blatt > img { width: 100%; height: 100%; object-fit: cover; }
 .blatt.links, .blatt.links > img { -webkit-mask: var(--blatt-links) center/100% 100% no-repeat; mask: var(--blatt-links) center/100% 100% no-repeat; }
 .blatt.rechts, .blatt.rechts > img { -webkit-mask: var(--blatt-rechts) center/100% 100% no-repeat; mask: var(--blatt-rechts) center/100% 100% no-repeat; }
 
@@ -429,6 +428,7 @@ small, .klein { font-size: .9375rem; line-height: 1.5; }
 .reiter a[aria-current] { background: var(--tinte); color: #fff; }
 .js .blatt-seite:not(.sichtbar) { display: none; }
 .blatt-seite { padding-top: clamp(2.4rem, 5vw, 4rem); }
+.js .blatt-seite { scroll-margin-top: 100rem; } /* Direktlinks wie bestellen.html#gutschein beginnen ganz oben, mit Überschrift und Reitern */
 /* Mit Reitern ist die große Überschrift doppelt, sie bleibt nur für Vorleseprogramme */
 .js .blatt-seite h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .js .blatt-seite h2 + .lead { margin-top: 0 !important; }
@@ -683,7 +683,7 @@ small, .klein { font-size: .9375rem; line-height: 1.5; }
 /* --- Bewegung nur, wenn sie gewünscht ist ---------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html.gleitet { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   @view-transition { navigation: none; }
 }

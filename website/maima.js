@@ -310,19 +310,18 @@
   if (reiter) {
     var blaetter = alle(".blatt-seite");
     var zeigeBlatt = function () {
-      var id = location.hash.slice(1), da = blaetter.some(function (b) { return b.id === id; });
-      if (!da) id = blaetter[0].id;
+      var id = location.hash.slice(1);
+      if (!blaetter.some(function (b) { return b.id === id; })) id = blaetter[0].id;
       blaetter.forEach(function (b) { b.classList.toggle("sichtbar", b.id === id); });
       alle("a", reiter).forEach(function (a) {
         if (a.hash === "#" + id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
       });
-      return da;
     };
     alle("a", reiter).forEach(function (a) {
       a.addEventListener("click", function (e) { e.preventDefault(); history.replaceState(null, "", a.hash); zeigeBlatt(); });
     });
     addEventListener("hashchange", zeigeBlatt);
-    if (zeigeBlatt()) requestAnimationFrame(function () { scrollTo(0, 0); });
+    zeigeBlatt();
   }
 
   /* --- Anfragen: aus den Feldern wird eine fertige Nachricht ------------------ */
@@ -460,6 +459,24 @@
       else { ziel.checked = true; ziel.dispatchEvent(new Event("change", { bubbles: true })); }
     });
   });
+
+  /* --- Sprünge gleiten erst nach der ersten Berührung --------------------------- */
+  /* So landen Links von anderen Seiten sofort am Ziel, statt an allen Fotos
+     vorbeizufliegen. */
+
+  ["pointerdown", "keydown"].forEach(function (was) {
+    addEventListener(was, function () { D.documentElement.classList.add("gleitet"); }, { once: true, passive: true });
+  });
+
+  /* --- Fotos: weiter unten liegende gleich nach dem Start im Hintergrund holen -- */
+  /* Sonst kommen sie bei langsamem Netz erst an, wenn man schon da ist. Im
+     Datensparmodus bleibt es beim Nachladen. */
+
+  var vorausladen = function () {
+    if (navigator.connection && navigator.connection.saveData) return;
+    alle('img[loading="lazy"]').forEach(function (bild) { if (bild.getClientRects().length) bild.loading = "eager"; });
+  };
+  if (D.readyState === "complete") vorausladen(); else addEventListener("load", vorausladen);
 
   /* --- Eversports: Buchung lädt erst nach Zustimmung -------------------------- */
 
